@@ -19,9 +19,9 @@ const imgBC     = new Image();
 const imgRadome = new Image();
 let loaded = 0;
 // -- TLE epochs (yyddd.fraction) -- update these when new TLEs are loaded
-const TLE_EPOCH_B    = 26353.29389272;  // Metop-B   (EUMETSAT)
-const TLE_EPOCH_C    = 26353.25209111;  // Metop-C   (EUMETSAT)
-const TLE_EPOCH_SGA1 = 26353.0;  // Metop-SGA1 (EUMETSAT)
+const TLE_EPOCH_B    = 26354.29389997;  // Metop-B   (EUMETSAT)
+const TLE_EPOCH_C    = 26354.25207141;  // Metop-C   (EUMETSAT)
+const TLE_EPOCH_SGA1 = 26354.0;  // Metop-SGA1 (EUMETSAT)
 
 // Convert TLE epoch (yyddd.fraction) to DD/MM/YYYY string
 function tleEpochToDate(epoch) {
@@ -334,10 +334,10 @@ function draw() {
     ctx.strokeStyle=color; ctx.lineWidth=1.2; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]);
   }
   // ── Orbit arcs (auto-computed from cumulative phase angle from Metop-C) ──
-  // C→SGA1: 175.48° | SGA1→B (orange, reserved for SGB1): 110.06° | B→C: 74.46°
-  orbitArc(Math.PI/2, (265.48 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
-  orbitArc((265.48 * Math.PI / 180), (375.54 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
-  orbitArc((375.54 * Math.PI / 180), Math.PI*2 + Math.PI/2, 'rgba(255,152,0,0.65)', [3,3]);
+  // C→SGA1: 175.49° | SGA1→B (orange, reserved for SGB1): 110.03° | B→C: 74.49°
+  orbitArc(Math.PI/2, (265.49 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
+  orbitArc((265.49 * Math.PI / 180), (375.51 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
+  orbitArc((375.51 * Math.PI / 180), Math.PI*2 + Math.PI/2, 'rgba(255,152,0,0.65)', [3,3]);
 
   // Arc labels — positioned outside ellipse
   // B→C label at bottom-right
@@ -346,14 +346,14 @@ function draw() {
   // C→SGA1 label at bottom-left
   ctx.fillText('Metop-C to SGA1: 175.5°', 153, 548);
   // SGA1→B label: 45° CCW from Metop-B, dynamically computed — reserved for Metop-SGB1 drift-in
-  ctx.fillText('Metop-SGA1 to B: 110.1°', 585, 227);
+  ctx.fillText('Metop-SGA1 to B: 110.0°', 585, 227);
 
 
-  // ── Metop-SGA1 — EUMETSAT TLE (19/12/2026) ─────────────────────────────
-  // TLE epoch 26353.0, propagated to common epoch 26353.29389272
-  // SGA1 AoL 0.63deg, Metop-C AoL 176.12deg
-  // Phase: 184.52deg CCW ahead of Metop-C (= 175.48deg behind C), drifting toward lead
-  // Canvas position: (331.1, 115.8), rotation: -0.0788 rad (-4.52deg)
+  // ── Metop-SGA1 — EUMETSAT TLE (20/12/2026) ─────────────────────────────
+  // TLE epoch 26354.0, propagated to common epoch 26354.29389997
+  // SGA1 AoL 75.12deg, Metop-C AoL 250.60deg
+  // Phase: 184.51deg CCW ahead of Metop-C (= 175.49deg behind C), drifting toward lead
+  // Canvas position: (331.1, 115.8), rotation: -0.0788 rad (-4.51deg)
   ctx.save();
   ctx.translate(331.1, 115.8);
   ctx.rotate(-0.0788);
@@ -368,17 +368,17 @@ function draw() {
   ctx.fillStyle='#81c784'; ctx.font='11px sans-serif';
   ctx.fillText('2nd gen · Commissioning',331,214);
 
-  // ── Metop-B at 74.46° ahead of Metop-C (TLE-derived, 19/12/2026) ────────
-  // Phase angle from TLEs: B is 74.46° CCW ahead of C (at 6 o'clock)
-  // Parametric angle on ellipse: 15.54° → canvas position (~581, 432)
-  // Image rotation: π/2 + angle = 1.8421 rad (105.54°)
+  // ── Metop-B at 74.49° ahead of Metop-C (TLE-derived, 20/12/2026) ────────
+  // Phase angle from TLEs: B is 74.49° CCW ahead of C (at 6 o'clock)
+  // Parametric angle on ellipse: 15.51° → canvas position (~581, 432)
+  // Image rotation: π/2 + angle = 1.8415 rad (105.51°)
   ctx.save();
-  ctx.translate(581.2,432.0);
-  ctx.rotate(1.8421);
+  ctx.translate(581.3,431.9);
+  ctx.rotate(1.8415);
   ctx.drawImage(imgBC,-75,-46,150,92);
   ctx.restore();
   // Arrow in direction of travel (CCW tangent at this position)
-  arrow(ctx,589.3,403.1,595.2,381.9,'#e53935');
+  arrow(ctx,589.3,403.0,595.2,381.8,'#e53935');
 
   roundRect(ctx,638,362,66,48,4,'rgba(26,42,58,0.85)');
   ctx.fillStyle='#90caf9'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
