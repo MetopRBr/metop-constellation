@@ -19,9 +19,9 @@ const imgBC     = new Image();
 const imgRadome = new Image();
 let loaded = 0;
 // -- TLE epochs (yyddd.fraction) -- update these when new TLEs are loaded
-const TLE_EPOCH_B    = 26354.29389997;  // Metop-B   (EUMETSAT)
-const TLE_EPOCH_C    = 26354.25207141;  // Metop-C   (EUMETSAT)
-const TLE_EPOCH_SGA1 = 26354.0;  // Metop-SGA1 (EUMETSAT)
+const TLE_EPOCH_B    = 26355.29391049;  // Metop-B   (EUMETSAT)
+const TLE_EPOCH_C    = 26355.25207759;  // Metop-C   (EUMETSAT)
+const TLE_EPOCH_SGA1 = 26355.0;  // Metop-SGA1 (EUMETSAT)
 
 // Convert TLE epoch (yyddd.fraction) to DD/MM/YYYY string
 function tleEpochToDate(epoch) {
@@ -334,10 +334,10 @@ function draw() {
     ctx.strokeStyle=color; ctx.lineWidth=1.2; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]);
   }
   // ── Orbit arcs (auto-computed from cumulative phase angle from Metop-C) ──
-  // C→SGA1: 175.49° | SGA1→B (orange, reserved for SGB1): 110.03° | B→C: 74.49°
+  // C→SGA1: 175.49° | SGA1→B (orange, reserved for SGB1): 109.99° | B→C: 74.52°
   orbitArc(Math.PI/2, (265.49 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
-  orbitArc((265.49 * Math.PI / 180), (375.51 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
-  orbitArc((375.51 * Math.PI / 180), Math.PI*2 + Math.PI/2, 'rgba(255,152,0,0.65)', [3,3]);
+  orbitArc((265.49 * Math.PI / 180), (375.48 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
+  orbitArc((375.48 * Math.PI / 180), Math.PI*2 + Math.PI/2, 'rgba(255,152,0,0.65)', [3,3]);
 
   // Arc labels — positioned outside ellipse
   // B→C label at bottom-right
@@ -349,14 +349,14 @@ function draw() {
   ctx.fillText('Metop-SGA1 to B: 110.0°', 585, 227);
 
 
-  // ── Metop-SGA1 — EUMETSAT TLE (20/12/2026) ─────────────────────────────
-  // TLE epoch 26354.0, propagated to common epoch 26354.29389997
-  // SGA1 AoL 75.12deg, Metop-C AoL 250.60deg
+  // ── Metop-SGA1 — EUMETSAT TLE (21/12/2026) ─────────────────────────────
+  // TLE epoch 26355.0, propagated to common epoch 26355.29391049
+  // SGA1 AoL 149.61deg, Metop-C AoL 325.11deg
   // Phase: 184.51deg CCW ahead of Metop-C (= 175.49deg behind C), drifting toward lead
-  // Canvas position: (331.1, 115.8), rotation: -0.0788 rad (-4.51deg)
+  // Canvas position: (331.1, 115.8), rotation: -0.0787 rad (-4.51deg)
   ctx.save();
   ctx.translate(331.1, 115.8);
-  ctx.rotate(-0.0788);
+  ctx.rotate(-0.0787);
   ctx.drawImage(imgSGA1,-75,-45,150,91);
   ctx.restore();
   // Arrow in direction of travel (CCW tangent at this position)
@@ -368,17 +368,17 @@ function draw() {
   ctx.fillStyle='#81c784'; ctx.font='11px sans-serif';
   ctx.fillText('2nd gen · Commissioning',331,214);
 
-  // ── Metop-B at 74.49° ahead of Metop-C (TLE-derived, 20/12/2026) ────────
-  // Phase angle from TLEs: B is 74.49° CCW ahead of C (at 6 o'clock)
-  // Parametric angle on ellipse: 15.51° → canvas position (~581, 432)
-  // Image rotation: π/2 + angle = 1.8415 rad (105.51°)
+  // ── Metop-B at 74.52° ahead of Metop-C (TLE-derived, 21/12/2026) ────────
+  // Phase angle from TLEs: B is 74.52° CCW ahead of C (at 6 o'clock)
+  // Parametric angle on ellipse: 15.48° → canvas position (~581, 432)
+  // Image rotation: π/2 + angle = 1.8410 rad (105.48°)
   ctx.save();
-  ctx.translate(581.3,431.9);
-  ctx.rotate(1.8415);
+  ctx.translate(581.3,431.7);
+  ctx.rotate(1.8410);
   ctx.drawImage(imgBC,-75,-46,150,92);
   ctx.restore();
   // Arrow in direction of travel (CCW tangent at this position)
-  arrow(ctx,589.3,403.0,595.2,381.8,'#e53935');
+  arrow(ctx,589.3,402.8,595.2,381.6,'#e53935');
 
   roundRect(ctx,638,362,66,48,4,'rgba(26,42,58,0.85)');
   ctx.fillStyle='#90caf9'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
@@ -386,7 +386,7 @@ function draw() {
   ctx.fillStyle='#64b5f6'; ctx.font='11px sans-serif';
   ctx.fillText('Prime',671,390);
   ctx.fillStyle='#90caf9'; ctx.font='10px sans-serif';
-  ctx.fillText('LTAN 20:54',671,403);
+  ctx.fillText('LTAN 20:53',671,403);
 
   // ── Metop-C at 6 o'clock (350,615) ──────────────────────
   // BC image 150x92, rotate 180°, horiz 275–425, vert 569–661
