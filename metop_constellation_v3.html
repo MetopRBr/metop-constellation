@@ -19,9 +19,9 @@ const imgBC     = new Image();
 const imgRadome = new Image();
 let loaded = 0;
 // -- TLE epochs (yyddd.fraction) -- update these when new TLEs are loaded
-const TLE_EPOCH_B    = 26365.29384571;  // Metop-B   (EUMETSAT)
-const TLE_EPOCH_C    = 26365.25212213;  // Metop-C   (EUMETSAT)
-const TLE_EPOCH_SGA1 = 26365.0;  // Metop-SGA1 (EUMETSAT)
+const TLE_EPOCH_B    = 27001.2938601;  // Metop-B   (EUMETSAT)
+const TLE_EPOCH_C    = 27001.25214831;  // Metop-C   (EUMETSAT)
+const TLE_EPOCH_SGA1 = 27001.0;  // Metop-SGA1 (EUMETSAT)
 
 // Convert TLE epoch (yyddd.fraction) to DD/MM/YYYY string
 function tleEpochToDate(epoch) {
@@ -334,33 +334,33 @@ function draw() {
     ctx.strokeStyle=color; ctx.lineWidth=1.2; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]);
   }
   // ── Orbit arcs (auto-computed from cumulative phase angle from Metop-C) ──
-  // C→SGA1: 175.54° | SGA1→B (orange, reserved for SGB1): 109.62° | B→C: 74.83°
-  orbitArc(Math.PI/2, (265.54 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
-  orbitArc((265.54 * Math.PI / 180), (375.17 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
-  orbitArc((375.17 * Math.PI / 180), Math.PI*2 + Math.PI/2, 'rgba(255,152,0,0.65)', [3,3]);
+  // C→SGA1: 175.55° | SGA1→B (orange, reserved for SGB1): 109.58° | B→C: 74.87°
+  orbitArc(Math.PI/2, (265.55 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
+  orbitArc((265.55 * Math.PI / 180), (375.13 * Math.PI / 180), 'rgba(255,152,0,0.65)', [3,3]);
+  orbitArc((375.13 * Math.PI / 180), Math.PI*2 + Math.PI/2, 'rgba(255,152,0,0.65)', [3,3]);
 
   // Arc labels — positioned outside ellipse
   // B→C label at bottom-right
   ctx.fillStyle='#ff9800'; ctx.font='11px sans-serif'; ctx.textAlign='center';
-  ctx.fillText('Metop-B to C: 74.8°', 543, 577);
+  ctx.fillText('Metop-B to C: 74.9°', 543, 577);
   // C→SGA1 label at bottom-left
-  ctx.fillText('Metop-C to SGA1: 175.5°', 153, 548);
+  ctx.fillText('Metop-C to SGA1: 175.6°', 153, 548);
   // SGA1→B label: 45° CCW from Metop-B, dynamically computed — reserved for Metop-SGB1 drift-in
   ctx.fillText('Metop-SGA1 to B: 109.6°', 584, 226);
 
 
-  // ── Metop-SGA1 — EUMETSAT TLE (31/12/2026) ─────────────────────────────
-  // TLE epoch 26365.0, propagated to common epoch 26365.29384571
-  // SGA1 AoL 173.76deg, Metop-C AoL 349.30deg
-  // Phase: 184.46deg CCW ahead of Metop-C (= 175.54deg behind C), drifting toward lead
-  // Canvas position: (331.4, 115.8), rotation: -0.0778 rad (-4.46deg)
+  // ── Metop-SGA1 — EUMETSAT TLE (01/01/2027) ─────────────────────────────
+  // TLE epoch 27001.0, propagated to common epoch 27001.2938601
+  // SGA1 AoL 248.28deg, Metop-C AoL 63.83deg
+  // Phase: 184.45deg CCW ahead of Metop-C (= 175.55deg behind C), drifting toward lead
+  // Canvas position: (331.4, 115.8), rotation: -0.0776 rad (-4.45deg)
   ctx.save();
   ctx.translate(331.4, 115.8);
-  ctx.rotate(-0.0778);
+  ctx.rotate(-0.0776);
   ctx.drawImage(imgSGA1,-75,-45,150,91);
   ctx.restore();
   // Arrow in direction of travel (CCW tangent at this position)
-  arrow(ctx,301.4,118.1,279.5,119.8,'#e53935');
+  arrow(ctx,301.5,118.1,279.5,119.8,'#e53935');
 
   roundRect(ctx,270,186,122,34,4,'rgba(26,42,26,0.85)');
   ctx.fillStyle='#a5d6a7'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
@@ -368,17 +368,17 @@ function draw() {
   ctx.fillStyle='#81c784'; ctx.font='11px sans-serif';
   ctx.fillText('2nd gen · Commissioning',331,214);
 
-  // ── Metop-B at 74.83° ahead of Metop-C (TLE-derived, 31/12/2026) ────────
-  // Phase angle from TLEs: B is 74.83° CCW ahead of C (at 6 o'clock)
-  // Parametric angle on ellipse: 15.17° → canvas position (~582, 430)
-  // Image rotation: π/2 + angle = 1.8355 rad (105.17°)
+  // ── Metop-B at 74.87° ahead of Metop-C (TLE-derived, 01/01/2027) ────────
+  // Phase angle from TLEs: B is 74.87° CCW ahead of C (at 6 o'clock)
+  // Parametric angle on ellipse: 15.13° → canvas position (~582, 430)
+  // Image rotation: π/2 + angle = 1.8349 rad (105.13°)
   ctx.save();
-  ctx.translate(581.6,430.4);
-  ctx.rotate(1.8355);
+  ctx.translate(581.7,430.3);
+  ctx.rotate(1.8349);
   ctx.drawImage(imgBC,-75,-46,150,92);
   ctx.restore();
   // Arrow in direction of travel (CCW tangent at this position)
-  arrow(ctx,589.5,401.4,595.2,380.2,'#e53935');
+  arrow(ctx,589.5,401.3,595.3,380.1,'#e53935');
 
   roundRect(ctx,638,362,66,48,4,'rgba(26,42,58,0.85)');
   ctx.fillStyle='#90caf9'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center';
